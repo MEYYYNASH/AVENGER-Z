@@ -317,15 +317,38 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
     background-color 0.35s ease;
 }
 
-/* Specular Liquid Glass Sheen Overlay */
+/* Specular Liquid Glass Sheen + Water Caustic Drift + Cursor Spotlight */
+@keyframes waterCaustic {
+  0%, 100% {
+    background-position: 0% 50%;
+    opacity: 0.85;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 1;
+  }
+}
+
 .navbar::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--glass-sheen);
+  background:
+    radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.48), transparent 70%),
+    var(--glass-sheen);
+  background-size: 100% 100%, 180% 180%;
+  animation: waterCaustic 10s ease-in-out infinite;
   pointer-events: none;
   z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+html[data-theme="dark"] .navbar::before {
+  background:
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 72%),
+    var(--glass-sheen);
+  background-size: 100% 100%, 180% 180%;
 }
 
 .navbar > * {
@@ -1156,16 +1179,89 @@ html[data-theme="dark"] .glass-option.active {
   gap: clamp(18px, 2.2vw, 28px);
 }
 
+/* Ambient Water-Glass Light Caustics Behind Page */
+@keyframes ambientFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4vw, 3vh, 0) scale(1.08); }
+}
+
+@keyframes ambientFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4vw, -3vh, 0) scale(1.06); }
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 52vw;
+  height: 52vw;
+  max-width: 680px;
+  max-height: 680px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(95px);
+  opacity: 0.42;
+}
+
+body::before {
+  top: -14vw;
+  left: -10vw;
+  background: radial-gradient(circle, rgba(225, 35, 46, 0.11), rgba(215, 204, 188, 0.35) 55%, transparent 75%);
+  animation: ambientFloatA 18s ease-in-out infinite;
+}
+
+body::after {
+  bottom: -16vw;
+  right: -12vw;
+  background: radial-gradient(circle, rgba(110, 145, 210, 0.14), rgba(220, 215, 206, 0.3) 55%, transparent 75%);
+  animation: ambientFloatB 22s ease-in-out infinite;
+}
+
+html[data-theme="dark"] body::before {
+  opacity: 0.34;
+  background: radial-gradient(circle, rgba(225, 35, 46, 0.18), rgba(52, 54, 72, 0.28) 55%, transparent 75%);
+}
+
+html[data-theme="dark"] body::after {
+  opacity: 0.32;
+  background: radial-gradient(circle, rgba(72, 130, 220, 0.18), rgba(38, 42, 58, 0.26) 55%, transparent 75%);
+}
+
+/* Water-drop click ripple */
+.water-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.water-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.15) 55%, transparent 75%);
+  pointer-events: none;
+  animation: waterRippleExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 3;
+}
+
+@keyframes waterRippleExpand {
+  to {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
 /* Product Card */
 .product-card {
   display: flex;
   flex-direction: column;
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  transform: translateY(28px) scale(0.97);
+  transition: opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1), transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.product-card.in { opacity: 1; transform: translateY(0); }
+.product-card.in { opacity: 1; transform: translateY(0) scale(1); }
 
 .p-media {
   position: relative;
@@ -6765,11 +6861,43 @@ var qrcode = function() {
     });
   }
 
+  /* Water-like cursor caustic tracking & tactile click ripples */
+  function initWaterEffects() {
+    const nav = $('#navbar');
+    if (nav) {
+      nav.addEventListener('pointermove', (e) => {
+        const rect = nav.getBoundingClientRect();
+        nav.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        nav.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target.closest('.btn, .bag-btn, .nav-link, .filter-btn, .glass-select-trigger, .quick-add-btn');
+      if (!target) return;
+      if (getComputedStyle(target).position === 'static') {
+        target.style.position = 'relative';
+      }
+      target.classList.add('water-ripple-host');
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'water-ripple';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left}px`;
+      ripple.style.top = `${e.clientY - rect.top}px`;
+      target.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 680);
+    });
+  }
+
   /* Init */
   function init() {
     bindEvents();
     bindCardInputs();
     initScrollEffects();
+    initWaterEffects();
     applyLanguage();
 
     const promoPayload = buildKhqrPayload(64, 'USD', 'BENZY-PREVIEW');
