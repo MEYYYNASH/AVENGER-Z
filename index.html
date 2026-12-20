@@ -288,36 +288,37 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
 }
 
 /* =============================================================
-   iOS 26 Liquid Glass Floating Island Navbar
+   Morphing Navbar: Clean Normal Header at Top -> iOS 26 Liquid Glass Island on Scroll
    ============================================================= */
 .navbar {
   position: fixed;
-  top: 14px;
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1180px, calc(100% - 28px));
+  width: 100%;
+  max-width: 100%;
   z-index: 50;
-  padding: 9px 12px 9px 18px;
-  border-radius: 999px;
-  background: var(--nav-bg);
-  backdrop-filter: blur(36px) saturate(2.1) contrast(1.04);
-  -webkit-backdrop-filter: blur(36px) saturate(2.1) contrast(1.04);
-  border: 1px solid var(--glass-border);
-  box-shadow:
-    0 18px 44px -16px rgba(17, 17, 17, 0.22),
-    0 2px 8px -2px rgba(17, 17, 17, 0.06),
-    var(--glass-inset);
+  padding: 18px clamp(20px, 4vw, 48px);
+  border-radius: 0px;
+  background: transparent;
+  backdrop-filter: blur(0px) saturate(1);
+  -webkit-backdrop-filter: blur(0px) saturate(1);
+  border: 1px solid transparent;
+  border-bottom-color: var(--line);
+  box-shadow: none;
   overflow: hidden;
   transition:
-    width 0.45s var(--ease),
-    top 0.45s var(--ease),
-    padding 0.45s var(--ease),
-    border-radius 0.35s var(--ease),
-    box-shadow 0.4s ease,
-    background-color 0.35s ease;
+    width 0.55s var(--ease),
+    max-width 0.55s var(--ease),
+    top 0.55s var(--ease),
+    padding 0.55s var(--ease),
+    border-radius 0.55s var(--ease),
+    border-color 0.45s ease,
+    box-shadow 0.5s ease,
+    background-color 0.45s ease,
+    backdrop-filter 0.45s ease;
 }
 
-/* Specular Liquid Glass Sheen + Water Caustic Drift + Cursor Spotlight */
 @keyframes waterCaustic {
   0%, 100% {
     background-position: 0% 50%;
@@ -329,6 +330,7 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
   }
 }
 
+/* Specular Liquid Glass Sheen Overlay (activates when morphed into island or expanded) */
 .navbar::before {
   content: "";
   position: absolute;
@@ -341,7 +343,8 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
   animation: waterCaustic 10s ease-in-out infinite;
   pointer-events: none;
   z-index: 0;
-  transition: opacity 0.3s ease;
+  opacity: 0;
+  transition: opacity 0.45s ease;
 }
 
 html[data-theme="dark"] .navbar::before {
@@ -351,23 +354,28 @@ html[data-theme="dark"] .navbar::before {
   background-size: 100% 100%, 180% 180%;
 }
 
+.navbar.scrolled::before,
+.navbar.expanded::before {
+  opacity: 1;
+}
+
 .navbar > * {
   position: relative;
   z-index: 1;
 }
 
-html[data-theme="dark"] .navbar {
-  box-shadow:
-    0 22px 52px -14px rgba(0, 0, 0, 0.8),
-    var(--glass-inset);
-}
-
 .navbar.scrolled {
-  top: 10px;
-  width: min(1060px, calc(100% - 28px));
-  padding: 7px 10px 7px 16px;
+  top: 12px;
+  width: min(1080px, calc(100% - 28px));
+  padding: 8px 12px 8px 18px;
+  border-radius: 999px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(36px) saturate(2.1) contrast(1.04);
+  -webkit-backdrop-filter: blur(36px) saturate(2.1) contrast(1.04);
+  border: 1px solid var(--glass-border);
   box-shadow:
     0 24px 52px -16px rgba(17, 17, 17, 0.28),
+    0 2px 8px -2px rgba(17, 17, 17, 0.06),
     var(--glass-inset);
 }
 
@@ -379,6 +387,16 @@ html[data-theme="dark"] .navbar.scrolled {
 
 .navbar.expanded {
   border-radius: 26px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(36px) saturate(2.1) contrast(1.04);
+  -webkit-backdrop-filter: blur(36px) saturate(2.1) contrast(1.04);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 22px 48px -16px rgba(17, 17, 17, 0.26), var(--glass-inset);
+}
+
+.navbar:not(.scrolled) .nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .nav-inner {
@@ -1266,18 +1284,36 @@ html[data-theme="dark"] body::after {
 .p-media {
   position: relative;
   aspect-ratio: 3 / 4;
-  border-radius: 22px;
+  border-radius: 24px;
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   cursor: pointer;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
+  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.p-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(240px circle at var(--cx, 50%) var(--cy, 50%), rgba(255, 255, 255, 0.34), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.38s ease;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .product-card:hover .p-media {
-  transform: translateY(-5px);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
   box-shadow: var(--shadow-hover);
+}
+
+.product-card:hover .p-media::after {
+  opacity: 1;
 }
 
 .p-media img {
@@ -1335,44 +1371,55 @@ html[data-theme="dark"] body::after {
   left: 12px;
   right: 12px;
   bottom: 12px;
+  z-index: 3;
   display: flex;
   gap: 8px;
-  transform: translateY(115%);
+  transform: translateY(120%) scale(0.95);
   opacity: 0;
-  transition: transform 0.38s var(--ease), opacity 0.32s ease;
+  transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.34s ease;
 }
 
 .product-card:hover .p-quickbar,
 .product-card:focus-within .p-quickbar {
-  transform: translateY(0%);
+  transform: translateY(0%) scale(1);
   opacity: 1;
 }
 
 .quick-add-btn {
   flex: 1;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--nav-bg);
+  backdrop-filter: blur(28px) saturate(2.1);
+  -webkit-backdrop-filter: blur(28px) saturate(2.1);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.32), var(--glass-inset);
+  color: var(--ink);
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 600;
   padding: 11px 14px;
   border-radius: 999px;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.25s var(--spring), background-color 0.25s ease;
 }
 
-.quick-add-btn:hover { opacity: 0.92; transform: scale(1.02); }
+.quick-add-btn:hover {
+  transform: scale(1.025);
+  background: var(--float-bg);
+}
 
 .quick-view-btn {
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  background: var(--card);
+  background: var(--nav-bg);
+  backdrop-filter: blur(28px) saturate(2.1);
+  -webkit-backdrop-filter: blur(28px) saturate(2.1);
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.28), var(--glass-inset);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.25s var(--spring);
+  transition: transform 0.28s var(--spring);
 }
 
 .quick-view-btn:hover { transform: scale(1.08); }
@@ -5721,6 +5768,309 @@ var qrcode = function() {
       rating: 4.9,
       reviews: 69,
     },
+    {
+      id: 'skeleton-peace-tee',
+      sku: 'BNZ-SH-005',
+      name: 'Skeleton Peace Graphic Tee',
+      nameKm: 'អាវយឺតខ្មៅរូបដៃ Peace',
+      category: 'shirts',
+      priceUsd: 36,
+      badge: 'Street',
+      badgeKm: 'ស្ទីលស្ទ្រីត',
+      gsm: '280 GSM',
+      fit: 'Relaxed Street Fit',
+      fitKm: 'រាងទូលាយស្ទីលស្ទ្រីត',
+      image: 'images/shirt-05.jpg',
+      description:
+        'Jet-black heavyweight jersey tee featuring crisp hand-illustrated bone peace graphic print on a structured dropped-shoulder cut.',
+      descriptionKm:
+        'អាវយឺតពណ៌ខ្មៅក្រណាត់ក្រាស់ 280 GSM បោះពុម្ពរូបដៃ Peace យ៉ាងច្បាស់ស្អាត និងសាច់ក្រណាត់ទន់ស្រួលពាក់។',
+      details: [
+        '280 GSM ring-spun black cotton',
+        'Crack-resistant soft screen print',
+        'Reinforced ribbed crewneck collar',
+        'Pre-shrunk enzyme finish',
+      ],
+      colors: [
+        { name: 'Jet Black', hex: '#141416' },
+        { name: 'Charcoal', hex: '#343538' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      rating: 4.9,
+      reviews: 112,
+    },
+    {
+      id: 'lucky-cat-sand-tee',
+      sku: 'BNZ-SH-006',
+      name: 'Lucky Cat Sand Tee',
+      nameKm: 'អាវយឺតពណ៌ខ្សាច់ Lucky Cat',
+      category: 'shirts',
+      priceUsd: 38,
+      compareAtUsd: 44,
+      badge: 'Drop 04',
+      badgeKm: 'ស៊េរី 04',
+      gsm: '285 GSM',
+      fit: 'Boxy Graphic Cut',
+      fitKm: 'រាងប្រអប់ទាន់សម័យ',
+      image: 'images/shirt-06.jpg',
+      description:
+        'Warm sand cotton tee printed in vivid cobalt blue Maneki-neko artwork, complete with woven hem label and crisp collar tension.',
+      descriptionKm:
+        'អាវយឺតពណ៌ខ្សាច់បោះពុម្ពរូប Lucky Cat ពណ៌ខៀវដិតស្អាត កាត់ដេរពីកប្បាសក្រាស់ 285 GSM។',
+      details: [
+        '285 GSM warm sand organic jersey',
+        'High-density cobalt graphic print',
+        'Signature woven hem detail',
+        'Structured everyday drape',
+      ],
+      colors: [
+        { name: 'Warm Sand', hex: '#DDD4C5' },
+        { name: 'Chalk White', hex: '#F3F2EE' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      rating: 4.9,
+      reviews: 97,
+    },
+    {
+      id: 'cloud-oversized-white-tee',
+      sku: 'BNZ-SH-007',
+      name: 'Cloud Oversized White Tee',
+      nameKm: 'អាវយឺតសរលុងធំ',
+      category: 'shirts',
+      priceUsd: 31,
+      badge: 'Bestseller',
+      badgeKm: 'លក់ដាច់បំផុត',
+      gsm: '300 GSM',
+      fit: 'Oversized Drop Shoulder',
+      fitKm: 'រាងធំស្មាទម្លាក់',
+      image: 'images/shirt-07.jpg',
+      description:
+        'Ultra-clean 300gsm oversized white tee built with wide boxy sleeves and a breathable dense cotton weave that holds its silhouette.',
+      descriptionKm:
+        'អាវយឺតពណ៌សរាងធំស្មាទម្លាក់ ក្រណាត់ក្រាស់ 300 GSM មិនស្ដើង និងរក្សារាងស្អាតពេញមួយថ្ងៃ។',
+      details: [
+        '300 GSM extra-heavyweight cotton',
+        'Dropped mid-bicep sleeve length',
+        'Thick 2.8cm ribbed collar',
+        'Opaque bright white finish',
+      ],
+      colors: [
+        { name: 'Cloud White', hex: '#F7F7F5' },
+        { name: 'Slate', hex: '#2E3A4A' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      rating: 5.0,
+      reviews: 184,
+    },
+    {
+      id: 'concrete-studio-tee',
+      sku: 'BNZ-SH-008',
+      name: 'Concrete Studio Tee',
+      nameKm: 'អាវយឺតសស្ទូឌីយោ',
+      category: 'shirts',
+      priceUsd: 30,
+      gsm: '290 GSM',
+      fit: 'Classic Studio Fit',
+      fitKm: 'រាងស្ទូឌីយោសាមញ្ញ',
+      image: 'images/shirt-08.jpg',
+      description:
+        'Minimalist studio-washed optic white tee with clean single-stitch aesthetic and zero outer branding for effortless pairing.',
+      descriptionKm:
+        'អាវយឺតពណ៌សបែបស្ទូឌីយោសាមញ្ញ គ្មានឡូហ្គោ ងាយស្រួលផ្គូផ្គងជាមួយខោខូវប៊យ ឬខោជើងវែង។',
+      details: [
+        '290 GSM combed cotton jersey',
+        'Soft pre-washed studio finish',
+        'Zero-twist anti-curl neckline',
+        'Breathable all-season weight',
+      ],
+      colors: [
+        { name: 'Optic White', hex: '#F5F6F8' },
+        { name: 'Obsidian', hex: '#18181A' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      rating: 4.8,
+      reviews: 73,
+    },
+    {
+      id: 'essential-6pack-tees',
+      sku: 'BNZ-SH-009',
+      name: 'Essential 6-Pack Cotton Tees',
+      nameKm: 'ឈុតអាវយឺត 6 ពណ៌',
+      category: 'shirts',
+      priceUsd: 96,
+      compareAtUsd: 120,
+      badge: 'Value Pack',
+      badgeKm: 'ឈុតសន្សំសំចៃ',
+      gsm: '260 GSM',
+      fit: 'Tailored Crewneck',
+      fitKm: 'រាងស្អាតទាន់សម័យ',
+      image: 'images/shirt-09.jpg',
+      description:
+        'Six core daily tees bundled together: Crimson, Obsidian, Optic White, Midnight Navy, Burgundy, and Mustard Gold in 260gsm cotton.',
+      descriptionKm:
+        'ឈុតអាវយឺតប្រចាំថ្ងៃ 6 ពណ៌ពេញនិយម (ក្រហម ខ្មៅ ស ខៀវចាស់ ត្នោតក្រហម និងលឿង) ក្រណាត់កប្បាស 260 GSM។',
+      details: [
+        'Includes all 6 curated colorways',
+        '260 GSM combed ring-spun cotton',
+        'Consistent fit across every piece',
+        'Save $24 vs single-piece pricing',
+      ],
+      colors: [
+        { name: '6-Color Bundle', hex: '#1E293B' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      rating: 5.0,
+      reviews: 246,
+    },
+    {
+      id: 'tailored-micro-dress-shirt',
+      sku: 'BNZ-SH-010',
+      name: 'Micro-Weave Dress Shirt',
+      nameKm: 'អាវសាច់ក្រណាត់ប្រណិត',
+      category: 'shirts',
+      priceUsd: 54,
+      badge: 'Atelier',
+      badgeKm: 'កាត់ដេរពិសេស',
+      gsm: '175 GSM',
+      fit: 'Slim Architectural Cut',
+      fitKm: 'រាងសមល្មមប្រណិត',
+      image: 'images/shirt-10.jpg',
+      description:
+        'Crisp single-needle tailored button-down crafted from smooth micro-weave cotton with structured spread collar and pearl buttons.',
+      descriptionKm:
+        'អាវដៃវែងសាច់ក្រណាត់ល្អប្រណិត កាត់ដេរយ៉ាងផ្ចិតផ្ចង់ កអាវរឹងមាំ ស័ក្ដិសមសម្រាប់ការងារ និងកម្មវិធីផ្លូវការ។',
+      details: [
+        '175 GSM fine-yarn woven cotton',
+        'Structured spread collar with stays',
+        'Convertible barrel cuffs',
+        'Wrinkle-resistant easy-care finish',
+      ],
+      colors: [
+        { name: 'Navy Micro-Dot', hex: '#28364A' },
+        { name: 'Ivory White', hex: '#F3F1EC' },
+        { name: 'Wine Plum', hex: '#5D2434' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      rating: 4.9,
+      reviews: 88,
+    },
+    {
+      id: 'supima-cream-crew-tee',
+      sku: 'BNZ-SH-011',
+      name: 'Supima Cream Crew Tee',
+      nameKm: 'អាវយឺតកប្បាស Supima',
+      category: 'shirts',
+      priceUsd: 33,
+      gsm: '295 GSM',
+      fit: 'Structured Everyday Fit',
+      fitKm: 'រាងស្អាតពាក់រាល់ថ្ងៃ',
+      image: 'images/shirt-11.jpg',
+      description:
+        'Silky long-staple Supima cotton tee with extra-fine yarn smoothness and cool breathable touch designed for tropical cities.',
+      descriptionKm:
+        'អាវយឺតផលិតពីកប្បាស Supima ទន់រលោង 295 GSM ត្រជាក់ស្រួលពាក់ក្នុងអាកាសធាតុក្ដៅ។',
+      details: [
+        '100% long-staple Supima cotton',
+        '295 GSM silky matte jersey',
+        'Side-seamed for zero twisting',
+        'Double-stitched sleeve cuffs',
+      ],
+      colors: [
+        { name: 'Pure Cream', hex: '#F4F3EE' },
+        { name: 'Jet Black', hex: '#161618' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      rating: 4.9,
+      reviews: 119,
+    },
+    {
+      id: 'crisp-poplin-formal-shirt',
+      sku: 'BNZ-SH-012',
+      name: 'Crisp Poplin Formal Shirt',
+      nameKm: 'អាវសដៃវែងផ្លូវការ',
+      category: 'shirts',
+      priceUsd: 56,
+      badge: 'New',
+      badgeKm: 'ថ្មី',
+      gsm: '165 GSM',
+      fit: 'Tailored Dress Fit',
+      fitKm: 'រាងស្អាតបែបផ្លូវការ',
+      image: 'images/shirt-12.jpg',
+      description:
+        'Clean high-density cotton poplin dress shirt in bright white—tailored cleanly across the chest and shoulders for sharp evening or office wear.',
+      descriptionKm:
+        'អាវសដៃវែងសាច់ក្រណាត់ Poplin ក្រាស់ល្មម 165 GSM រាងស្អាតប្រណិត សម្រាប់ការិយាល័យ ឬពិធីជប់លៀង។',
+      details: [
+        '165 GSM two-ply cotton poplin',
+        'Crisp semi-spread collar',
+        'Smooth French placket front',
+        'Breathable natural cotton sheen',
+      ],
+      colors: [
+        { name: 'Crisp White', hex: '#FAFAFA' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      rating: 4.9,
+      reviews: 64,
+    },
+    {
+      id: 'vneck-resort-white-tee',
+      sku: 'BNZ-SH-013',
+      name: 'V-Neck Resort White Tee',
+      nameKm: 'អាវយឺតក-V ពណ៌ស',
+      category: 'shirts',
+      priceUsd: 32,
+      gsm: '240 GSM',
+      fit: 'Relaxed V-Neck',
+      fitKm: 'អាវក-V រាងស្រាល',
+      image: 'images/shirt-13.jpg',
+      description:
+        'Lightweight 240gsm mitered V-neck tee cut for airy weekend wear, beach escapes, and effortless monochrome outfits.',
+      descriptionKm:
+        'អាវយឺតក-V ពណ៌សសាច់ក្រណាត់ស្រាលត្រជាក់ 240 GSM ងាយស្រួលពាក់ចុងសប្ដាហ៍ និងដំណើរកម្សាន្ត។',
+      details: [
+        '240 GSM airy combed cotton',
+        'Clean mitered V-neck trim',
+        'Contrast interior neck tape',
+        'Soft pre-washed handfeel',
+      ],
+      colors: [
+        { name: 'White', hex: '#F6F6F6' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      rating: 4.8,
+      reviews: 57,
+    },
+    {
+      id: 'hotel-editorial-heavy-tee',
+      sku: 'BNZ-SH-014',
+      name: '(HOTEL) Editorial Heavy Tee',
+      nameKm: 'អាវយឺតស (HOTEL)',
+      category: 'shirts',
+      priceUsd: 39,
+      badge: 'Limited',
+      badgeKm: 'មានកំណត់',
+      gsm: '310 GSM',
+      fit: 'Boxy Heavyweight',
+      fitKm: 'រាងប្រអប់សាច់ក្រាស់ 310 GSM',
+      image: 'images/shirt-14.jpg',
+      description:
+        'Our heaviest 310gsm cotton jersey tee featuring minimalist (HOTEL) center chest typography and an elevated resort-capsule aesthetic.',
+      descriptionKm:
+        'អាវយឺតកប្បាសក្រាស់ពិសេស 310 GSM បោះពុម្ពអក្សរ (HOTEL) តូចស្អាតនៅចំកណ្ដាលទ្រូង ម៉ូដកំណត់។',
+      details: [
+        '310 GSM ultra-heavyweight jersey',
+        'Crisp (HOTEL) chest print',
+        'Thick structured collar rib',
+        'Limited capsule release',
+      ],
+      colors: [
+        { name: 'Chalk White', hex: '#F4F4F1' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      rating: 5.0,
+      reviews: 109,
+    },
   ];
 
   /* Helpers */
@@ -6861,7 +7211,7 @@ var qrcode = function() {
     });
   }
 
-  /* Water-like cursor caustic tracking & tactile click ripples */
+  /* Water-like cursor caustic tracking, 3D buoyant card tilt & tactile click ripples */
   function initWaterEffects() {
     const nav = $('#navbar');
     if (nav) {
@@ -6869,6 +7219,29 @@ var qrcode = function() {
         const rect = nav.getBoundingClientRect();
         nav.style.setProperty('--mx', `${e.clientX - rect.left}px`);
         nav.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    }
+
+    const grid = $('#productGrid');
+    if (grid) {
+      grid.addEventListener('pointermove', (e) => {
+        const media = e.target.closest('.p-media');
+        if (!media) return;
+        const rect = media.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        media.style.setProperty('--cx', `${px * 100}%`);
+        media.style.setProperty('--cy', `${py * 100}%`);
+        media.style.setProperty('--rx', `${((0.5 - py) * 7).toFixed(2)}deg`);
+        media.style.setProperty('--ry', `${((px - 0.5) * 7).toFixed(2)}deg`);
+      });
+
+      grid.addEventListener('pointerout', (e) => {
+        const media = e.target.closest('.p-media');
+        if (media && !media.contains(e.relatedTarget)) {
+          media.style.setProperty('--rx', '0deg');
+          media.style.setProperty('--ry', '0deg');
+        }
       });
     }
 
