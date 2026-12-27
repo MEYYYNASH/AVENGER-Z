@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">BENZY SHOP</string>
+    <string name="cd_brand_logo">BENZY SHOP logo</string>
+    <string name="cd_toggle_theme">Toggle light or dark mode</string>
+    <string name="cd_toggle_language">Switch language between English and Khmer</string>
+    <string name="cd_search">Search garments</string>
+    <string name="cd_bag">Open shopping bag</string>
+    <string name="cd_wishlist">Toggle wishlist</string>
+    <string name="cd_quick_view">Quick view product</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_decrease_qty">Decrease quantity</string>
+    <string name="cd_increase_qty">Increase quantity</string>
+</resources>

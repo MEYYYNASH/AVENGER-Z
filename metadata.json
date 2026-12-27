@@ -1,0 +1,6 @@
+{
+  "name": "BENZY SHOP",
+  "description": "Minimalist heavyweight hoodies and everyday shirts storefront with bilingual English and Khmer support, USD/KHR dual currency, Bakong KHQR generation, and interactive card checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
