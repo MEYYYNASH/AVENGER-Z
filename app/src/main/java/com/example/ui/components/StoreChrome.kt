@@ -65,8 +65,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -77,6 +81,29 @@ import com.example.model.CurrencyCode
 import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.LocalBenzyColors
 import com.example.util.QrEncoder
+
+@Composable
+fun AvengerShopWordmark(
+    style: TextStyle,
+    baseColor: Color = LocalBenzyColors.current.ink,
+    modifier: Modifier = Modifier
+) {
+    val red = LocalBenzyColors.current.khqr
+    Text(
+        text = buildAnnotatedString {
+            withStyle(SpanStyle(color = baseColor)) {
+                append("AVENGER ")
+            }
+            withStyle(SpanStyle(color = red)) {
+                append("SHOP")
+            }
+        },
+        style = style,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier
+    )
+}
 
 @Composable
 fun BenzyBrandLogo(
@@ -94,32 +121,27 @@ fun BenzyBrandLogo(
             size = Size(32f * s, 32f * s),
             cornerRadius = CornerRadius(9f * s, 9f * s)
         )
-        val bPath = Path().apply {
-            moveTo(12f * s, 10f * s)
-            lineTo(19.5f * s, 10f * s)
-            cubicTo(21.7f * s, 10f * s, 23.2f * s, 11.3f * s, 23.2f * s, 13.4f * s)
-            cubicTo(23.2f * s, 15.3f * s, 21.8f * s, 16.6f * s, 19.8f * s, 17.2f * s)
-            cubicTo(22.2f * s, 17.7f * s, 23.8f * s, 19.3f * s, 23.8f * s, 21.6f * s)
-            cubicTo(23.8f * s, 24.1f * s, 21.8f * s, 26f * s, 19.1f * s, 26f * s)
-            lineTo(12f * s, 26f * s)
-            close()
+        val aPath = Path().apply {
+            moveTo(10.5f * s, 26f * s)
+            lineTo(17.5f * s, 10f * s)
+            lineTo(24.5f * s, 26f * s)
         }
         drawPath(
-            path = bPath,
+            path = aPath,
             color = colors.bg,
-            style = Stroke(width = 2.4f * s, join = StrokeJoin.Round)
+            style = Stroke(width = 2.5f * s, cap = StrokeCap.Round, join = StrokeJoin.Round)
         )
         drawLine(
             color = colors.bg,
-            start = Offset(12f * s, 17.4f * s),
-            end = Offset(19.4f * s, 17.4f * s),
+            start = Offset(13.2f * s, 20.5f * s),
+            end = Offset(21.8f * s, 20.5f * s),
             strokeWidth = 2.3f * s,
             cap = StrokeCap.Round
         )
         drawCircle(
             color = colors.khqr,
             radius = 2.3f * s,
-            center = Offset(25.2f * s, 11.2f * s)
+            center = Offset(26.0f * s, 11.2f * s)
         )
     }
 }
@@ -171,15 +193,12 @@ fun ArchitecturalTopBar(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     BenzyBrandLogo(size = 30.dp)
-                    Text(
-                        text = "BENZY SHOP",
+                    AvengerShopWordmark(
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = (-0.5).sp
                         ),
-                        color = colors.ink,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        baseColor = colors.ink
                     )
                 }
 

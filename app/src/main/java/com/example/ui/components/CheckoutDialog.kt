@@ -623,10 +623,9 @@ private fun KhqrPaymentPanel(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        text = "BENZY SHOP",
+                    AvengerShopWordmark(
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                        color = Color(0xFF111111)
+                        baseColor = Color(0xFF111111)
                     )
                     Text(
                         text = MoneyFormatter.formatMoney(state.totals.totalUsd, state.currency),
@@ -936,7 +935,7 @@ private fun CardPaymentPanel(
                             }
                         }
                         Text(
-                            text = "256-bit TLS Encrypted Checkout · BENZY SHOP",
+                            text = "256-bit TLS Encrypted Checkout · AVENGER SHOP",
                             style = MaterialTheme.typography.labelSmall,
                             color = Color.White.copy(alpha = 0.5f),
                             modifier = Modifier.padding(horizontal = 20.dp)

@@ -95,7 +95,7 @@ data class StoreUiState(
     val orderBillNo: String = "",
     val khqrSecondsLeft: Int = 180,
     val khqrPayload: String = "",
-    val promoPreviewKhqrPayload: String = KhqrGenerator.buildKhqrPayload(64.0, CurrencyCode.USD, "BENZY-PREVIEW"),
+    val promoPreviewKhqrPayload: String = KhqrGenerator.buildKhqrPayload(64.0, CurrencyCode.USD, "AVENGER-PREVIEW"),
     val isVerifyingPayment: Boolean = false,
     val receipt: OrderReceipt? = null,
     val shipName: String = "Sokha Dara",
@@ -131,7 +131,7 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
             KhqrGenerator.buildKhqrPayload(
                 totals.totalUsd,
                 prefs.currency,
-                tr.orderBillNo.ifBlank { "BNZ-ORDER" }
+                tr.orderBillNo.ifBlank { "AVG-ORDER" }
             )
         } else {
             tr.khqrPayload
@@ -164,7 +164,7 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
             orderBillNo = tr.orderBillNo,
             khqrSecondsLeft = tr.khqrSecondsLeft,
             khqrPayload = payload,
-            promoPreviewKhqrPayload = KhqrGenerator.buildKhqrPayload(64.0, prefs.currency, "BENZY-PREVIEW"),
+            promoPreviewKhqrPayload = KhqrGenerator.buildKhqrPayload(64.0, prefs.currency, "AVENGER-PREVIEW"),
             isVerifyingPayment = tr.isVerifyingPayment,
             receipt = tr.receipt,
             shipName = tr.shipName,
@@ -508,7 +508,7 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
         val payload = uiState.value.khqrPayload
         if (payload.isBlank()) return
         val cm = getApplication<Application>().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("BENZY KHQR", payload))
+        cm.setPrimaryClip(ClipData.newPlainText("AVENGER KHQR", payload))
         emitToast(strings().toastKhqrCopied)
     }
 
@@ -618,7 +618,7 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
     private fun generateBillNo(): String {
         val chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
         val suffix = (1..6).map { chars[Random.nextInt(chars.length)] }.joinToString("")
-        return "BNZ-$suffix"
+        return "AVG-$suffix"
     }
 
     override fun onCleared() {

@@ -9,11 +9,11 @@ import com.example.model.PromoCode
 object CatalogData {
 
     val promoCodes: Map<String, PromoCode> = mapOf(
-        "BENZY10" to PromoCode(
-            code = "BENZY10",
+        "AVENGER10" to PromoCode(
+            code = "AVENGER10",
             percent = 10,
-            labelEn = "BENZY10 · 10% Off",
-            labelKm = "BENZY10 · បញ្ចុះតម្លៃ 10%"
+            labelEn = "AVENGER10 · 10% Off",
+            labelKm = "AVENGER10 · បញ្ចុះតម្លៃ 10%"
         ),
         "KROMA10" to PromoCode(
             code = "KROMA10",
@@ -265,7 +265,7 @@ object CatalogData {
         ),
         Product(
             id = "skeleton-peace-tee",
-            sku = "BNZ-SH-005",
+            sku = "AVG-SH-005",
             name = "Skeleton Peace Graphic Tee",
             nameKm = "អាវយឺតខ្មៅរូបដៃ Peace",
             category = ProductCategory.SHIRTS,
@@ -293,7 +293,7 @@ object CatalogData {
         ),
         Product(
             id = "lucky-cat-sand-tee",
-            sku = "BNZ-SH-006",
+            sku = "AVG-SH-006",
             name = "Lucky Cat Sand Tee",
             nameKm = "អាវយឺតពណ៌ខ្សាច់ Lucky Cat",
             category = ProductCategory.SHIRTS,
@@ -322,7 +322,7 @@ object CatalogData {
         ),
         Product(
             id = "cloud-oversized-white-tee",
-            sku = "BNZ-SH-007",
+            sku = "AVG-SH-007",
             name = "Cloud Oversized White Tee",
             nameKm = "អាវយឺតសរលុងធំ",
             category = ProductCategory.SHIRTS,
@@ -350,7 +350,7 @@ object CatalogData {
         ),
         Product(
             id = "concrete-studio-tee",
-            sku = "BNZ-SH-008",
+            sku = "AVG-SH-008",
             name = "Concrete Studio Tee",
             nameKm = "អាវយឺតសស្ទូឌីយោ",
             category = ProductCategory.SHIRTS,
@@ -376,7 +376,7 @@ object CatalogData {
         ),
         Product(
             id = "essential-6pack-tees",
-            sku = "BNZ-SH-009",
+            sku = "AVG-SH-009",
             name = "Essential 6-Pack Cotton Tees",
             nameKm = "ឈុតអាវយឺត 6 ពណ៌",
             category = ProductCategory.SHIRTS,
@@ -404,7 +404,7 @@ object CatalogData {
         ),
         Product(
             id = "tailored-micro-dress-shirt",
-            sku = "BNZ-SH-010",
+            sku = "AVG-SH-010",
             name = "Micro-Weave Dress Shirt",
             nameKm = "អាវសាច់ក្រណាត់ប្រណិត",
             category = ProductCategory.SHIRTS,
@@ -433,7 +433,7 @@ object CatalogData {
         ),
         Product(
             id = "supima-cream-crew-tee",
-            sku = "BNZ-SH-011",
+            sku = "AVG-SH-011",
             name = "Supima Cream Crew Tee",
             nameKm = "អាវយឺតកប្បាស Supima",
             category = ProductCategory.SHIRTS,
@@ -459,7 +459,7 @@ object CatalogData {
         ),
         Product(
             id = "crisp-poplin-formal-shirt",
-            sku = "BNZ-SH-012",
+            sku = "AVG-SH-012",
             name = "Crisp Poplin Formal Shirt",
             nameKm = "អាវសដៃវែងផ្លូវការ",
             category = ProductCategory.SHIRTS,
@@ -486,7 +486,7 @@ object CatalogData {
         ),
         Product(
             id = "vneck-resort-white-tee",
-            sku = "BNZ-SH-013",
+            sku = "AVG-SH-013",
             name = "V-Neck Resort White Tee",
             nameKm = "អាវយឺតក-V ពណ៌ស",
             category = ProductCategory.SHIRTS,
@@ -511,7 +511,7 @@ object CatalogData {
         ),
         Product(
             id = "hotel-editorial-heavy-tee",
-            sku = "BNZ-SH-014",
+            sku = "AVG-SH-014",
             name = "(HOTEL) Editorial Heavy Tee",
             nameKm = "អាវយឺតស (HOTEL)",
             category = ProductCategory.SHIRTS,

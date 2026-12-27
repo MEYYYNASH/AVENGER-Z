@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BENZY SHOP"
+rootProject.name = "AVENGER SHOP"
 include(":app")

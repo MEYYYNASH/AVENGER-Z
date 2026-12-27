@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">BENZY SHOP</string>
-    <string name="cd_brand_logo">BENZY SHOP logo</string>
+    <string name="app_name">AVENGER SHOP</string>
+    <string name="cd_brand_logo">AVENGER SHOP logo</string>
     <string name="cd_toggle_theme">Toggle light or dark mode</string>
     <string name="cd_toggle_language">Switch language between English and Khmer</string>
     <string name="cd_search">Search garments</string>

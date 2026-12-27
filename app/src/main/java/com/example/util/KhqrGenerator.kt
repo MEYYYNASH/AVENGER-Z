@@ -49,12 +49,12 @@ object KhqrGenerator {
 
         val body = tlv("00", "01") +
             tlv("01", "12") +
-            tlv("29", tlv("00", "benzy_shop@bkrt")) +
+            tlv("29", tlv("00", "avenger_shop@bkrt")) +
             tlv("52", "5651") +
             tlv("53", numericCurr) +
             tlv("54", amtStr) +
             tlv("58", "KH") +
-            tlv("59", "BENZY SHOP") +
+            tlv("59", "AVENGER SHOP") +
             tlv("60", "Phnom Penh") +
             tlv("62", tlv("01", billNumber.take(25))) +
             "6304"
@@ -86,12 +86,12 @@ object KhqrGenerator {
                 }
             }
 
-            val fileName = "BENZY-KHQR-${billNo.ifBlank { "ORDER" }}.png"
+            val fileName = "AVENGER-KHQR-${billNo.ifBlank { "ORDER" }}.png"
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val values = ContentValues().apply {
                     put(MediaStore.Images.Media.DISPLAY_NAME, fileName)
                     put(MediaStore.Images.Media.MIME_TYPE, "image/png")
-                    put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/BENZY_SHOP")
+                    put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/AVENGER_SHOP")
                     put(MediaStore.Images.Media.IS_PENDING, 1)
                 }
                 val resolver = context.contentResolver
@@ -104,7 +104,7 @@ object KhqrGenerator {
                 resolver.update(uri, values, null, null)
                 true
             } else {
-                val dir = File(context.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "BENZY_SHOP")
+                val dir = File(context.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "AVENGER_SHOP")
                 if (!dir.exists()) dir.mkdirs()
                 val file = File(dir, fileName)
                 FileOutputStream(file).use { out ->

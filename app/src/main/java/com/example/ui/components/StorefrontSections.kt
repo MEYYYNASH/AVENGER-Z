@@ -372,7 +372,7 @@ private fun HeroVisualCard(
         Box(modifier = Modifier.fillMaxSize()) {
             Image(
                 painter = painterResource(id = R.drawable.img_hero),
-                contentDescription = "BENZY SHOP Heavyweight Hoodie Campaign",
+                contentDescription = "AVENGER SHOP Heavyweight Hoodie Campaign",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
@@ -918,7 +918,7 @@ fun LookbookCraftSection(
             Box {
                 Image(
                     painter = painterResource(id = R.drawable.img_lookbook),
-                    contentDescription = "BENZY SHOP Cotton Craftsmanship",
+                    contentDescription = "AVENGER SHOP Cotton Craftsmanship",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )
@@ -1128,7 +1128,7 @@ fun PaymentShowcaseBanner(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "BENZY MEMBER",
+                                text = "AVENGER MEMBER",
                                 style = MaterialTheme.typography.labelSmall.copy(fontFamily = JetBrainsMonoFamily),
                                 color = Color.White.copy(alpha = 0.68f)
                             )
@@ -1180,10 +1180,9 @@ fun PaymentShowcaseBanner(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Text(
-                                text = "BENZY SHOP",
+                            AvengerShopWordmark(
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = Color(0xFF111111)
+                                baseColor = Color(0xFF111111)
                             )
                             Text(
                                 text = MoneyFormatter.formatMoney(64.0, currency),
@@ -1277,7 +1276,10 @@ fun StoreFooter(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             BenzyBrandLogo(size = 28.dp)
-            Text(text = "BENZY SHOP", style = MaterialTheme.typography.titleMedium, color = colors.ink)
+            AvengerShopWordmark(
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                baseColor = colors.ink
+            )
         }
 
         Text(text = strings.footerTagline, style = MaterialTheme.typography.bodyMedium, color = colors.muted)
