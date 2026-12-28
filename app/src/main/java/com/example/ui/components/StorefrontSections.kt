@@ -371,8 +371,8 @@ private fun HeroVisualCard(
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             Image(
-                painter = painterResource(id = R.drawable.img_hero),
-                contentDescription = "AVENGER SHOP Heavyweight Hoodie Campaign",
+                painter = painterResource(id = R.drawable.img_avenger_hoodie_black),
+                contentDescription = "AVENGER SHOP Pullover Hoodie",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
@@ -685,7 +685,7 @@ fun ProductCard(
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(3f / 4f)
+                .aspectRatio(1f)
                 .clip(RoundedCornerShape(22.dp))
                 .clickable(onClick = onOpenQuickView),
             shape = RoundedCornerShape(22.dp),
@@ -911,14 +911,14 @@ fun LookbookCraftSection(
     val colors = LocalBenzyColors.current
     val mediaBlock: @Composable (Modifier) -> Unit = { m ->
         Surface(
-            modifier = m.aspectRatio(4f / 3f),
+            modifier = m.aspectRatio(1f),
             shape = RoundedCornerShape(26.dp),
             border = BorderStroke(1.dp, colors.line)
         ) {
             Box {
                 Image(
-                    painter = painterResource(id = R.drawable.img_lookbook),
-                    contentDescription = "AVENGER SHOP Cotton Craftsmanship",
+                    painter = painterResource(id = R.drawable.img_avenger_buttonup_white),
+                    contentDescription = "AVENGER SHOP Tailored White Button-Up",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )
@@ -1185,7 +1185,7 @@ fun PaymentShowcaseBanner(
                                 baseColor = Color(0xFF111111)
                             )
                             Text(
-                                text = MoneyFormatter.formatMoney(64.0, currency),
+                                text = MoneyFormatter.formatMoney(20.0, currency),
                                 style = MaterialTheme.typography.titleMedium.copy(fontFamily = JetBrainsMonoFamily),
                                 color = Color(0xFF111111)
                             )

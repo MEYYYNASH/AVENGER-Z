@@ -161,7 +161,7 @@ object I18n {
             "290 GSM HEAVYWEIGHT TEES",
             "BAKONG KHQR INSTANT PAY",
             "VISA & MASTERCARD ACCEPTED",
-            "FREE DELIVERY OVER $75",
+            "FREE DELIVERY OVER $30",
             "PROMO: AVENGER10 FOR 10% OFF"
         ),
         collectionEyebrow = "Collection · Season 04",
@@ -305,7 +305,7 @@ object I18n {
             "អាវយឺតសាច់ក្រាស់ 290 GSM",
             "បង់ប្រាក់ភ្លាមៗតាម BAKONG KHQR",
             "ទទួលកាត VISA និង MASTERCARD",
-            "ដឹកជញ្ជូនឥតគិតថ្លៃលើសពី $75",
+            "ដឹកជញ្ជូនឥតគិតថ្លៃលើសពី $30",
             "កូដបញ្ចុះតម្លៃ 10%: AVENGER10"
         ),
         collectionEyebrow = "សម្លៀកបំពាក់ · ស៊េរី 04",

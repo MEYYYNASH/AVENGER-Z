@@ -87,8 +87,8 @@ data class OrderReceipt(
 
 object MoneyFormatter {
     const val KHR_RATE = 4100.0
-    const val FREE_SHIP_THRESHOLD_USD = 75.0
-    const val SHIPPING_FEE_USD = 3.0
+    const val FREE_SHIP_THRESHOLD_USD = 30.0
+    const val SHIPPING_FEE_USD = 2.0
 
     fun formatMoney(usd: Double, currency: CurrencyCode): String {
         return if (currency == CurrencyCode.KHR) {
