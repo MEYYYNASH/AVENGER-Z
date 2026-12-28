@@ -10,4 +10,6 @@
     <string name="cd_close">Close</string>
     <string name="cd_decrease_qty">Decrease quantity</string>
     <string name="cd_increase_qty">Increase quantity</string>
+    <string name="charity_impact_banner_km">រាល់ការចូលរួមជួយទិញខោអាវរបស់អ្នកទាំងអស់គ្នា ១០% នឹងត្រូវបរិច្ចាគជួយដល់កុមារកម្ពុជា</string>
+    <string name="charity_impact_badge_km">១០% នៃការលក់បរិច្ចាគជួយកុមារកម្ពុជា</string>
 </resources>

@@ -441,6 +441,57 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
 .hero-desc { margin-top: 18px; max-width: 46ch; font-size: 15.5px; line-height: 1.65; color: var(--muted); }
 .hero-desc strong { color: var(--ink); font-weight: 600; }
 .hero-cta-row { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+.charity-note {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgba(225, 35, 46, 0.06);
+  border: 1px solid rgba(225, 35, 46, 0.22);
+  font-family: "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.72;
+  color: var(--ink);
+  max-width: 52ch;
+}
+.charity-note-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(225, 35, 46, 0.12);
+  color: var(--khqr);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.charity-note.on-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(247, 246, 243, 0.94);
+}
+.charity-note.on-dark .charity-note-icon {
+  background: rgba(225, 35, 46, 0.24);
+}
+.charity-badge-compact {
+  margin: 10px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(225, 35, 46, 0.06);
+  border: 1px solid rgba(225, 35, 46, 0.22);
+  font-family: "Kantumruy Pro", "Noto Sans Khmer", sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.68;
+  color: var(--ink);
+}
+.charity-badge-compact svg { color: var(--khqr); flex-shrink: 0; }
 .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 20px; border-top: 1px solid var(--line); }
 .metric-num { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.45rem, 2.5vw, 2.05rem); letter-spacing: -0.03em; display: flex; align-items: center; gap: 4px; }
 .metric-star-svg { color: #f59e0b; }
@@ -925,6 +976,13 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
               </button>
               <button type="button" class="btn btn-outline" data-jump="shirts" data-i18n="ctaExploreShirts">Explore Shirts</button>
             </div>
+
+            <div class="charity-note" role="note" aria-label="10% Charity Donation">
+              <span class="charity-note-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </span>
+              <span>រាល់ការចូលរួមជួយទិញខោអាវរបស់អ្នកទាំងអស់គ្នា ១០% នឹងត្រូវបរិច្ចាគជួយដល់កុមារកម្ពុជា</span>
+            </div>
           </div>
 
           <div class="hero-metrics">
@@ -1081,6 +1139,13 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
               <span data-i18n="tryCheckoutBtn">Try Checkout Demo</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
             </button>
+
+            <div class="charity-note on-dark" role="note" aria-label="10% Charity Donation">
+              <span class="charity-note-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </span>
+              <span>រាល់ការចូលរួមជួយទិញខោអាវរបស់អ្នកទាំងអស់គ្នា ១០% នឹងត្រូវបរិច្ចាគជួយដល់កុមារកម្ពុជា</span>
+            </div>
           </div>
 
           <div class="payment-preview-stack">
@@ -1199,6 +1264,11 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
       <div class="promo-applied" id="promoApplied" hidden>
         <span id="promoLabel"></span>
         <button type="button" id="removePromoBtn" data-i18n="removeBtn">Remove</button>
+      </div>
+
+      <div class="charity-badge-compact" role="note">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span>១០% នៃការលក់បរិច្ចាគជួយកុមារកម្ពុជា</span>
       </div>
 
       <div class="summary-rows">

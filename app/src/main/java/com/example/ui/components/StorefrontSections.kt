@@ -38,6 +38,7 @@ import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.SouthEast
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.VolunteerActivism
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -83,6 +84,7 @@ import com.example.model.MoneyFormatter
 import com.example.model.Product
 import com.example.model.ProductCategory
 import com.example.model.SortOption
+import com.example.ui.theme.KantumruyProFamily
 import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.LocalBenzyColors
 
@@ -297,6 +299,12 @@ private fun HeroCopyBlock(
                 Text(text = strings.ctaExploreShirts, style = MaterialTheme.typography.labelLarge)
             }
         }
+
+        CharityImpactBanner(
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("hero_charity_banner")
+        )
 
         HorizontalDivider(color = colors.line)
 
@@ -1074,6 +1082,13 @@ fun PaymentShowcaseBanner(
                         modifier = Modifier.size(16.dp)
                     )
                 }
+
+                CharityImpactBanner(
+                    onDarkBanner = true,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("promo_charity_banner")
+                )
             }
         }
 
@@ -1251,6 +1266,75 @@ private fun PayShowcaseBadge(text: String, solidRed: Boolean = false) {
             color = Color.White.copy(alpha = 0.94f),
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
         )
+    }
+}
+
+@Composable
+fun CharityImpactBanner(
+    onDarkBanner: Boolean = false,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalBenzyColors.current
+    val bgColor = if (onDarkBanner) {
+        Color.White.copy(alpha = 0.08f)
+    } else {
+        colors.khqr.copy(alpha = 0.06f)
+    }
+    val borderColor = if (onDarkBanner) {
+        Color.White.copy(alpha = 0.18f)
+    } else {
+        colors.khqr.copy(alpha = 0.22f)
+    }
+    val iconBg = if (onDarkBanner) {
+        colors.khqr.copy(alpha = 0.24f)
+    } else {
+        colors.khqr.copy(alpha = 0.12f)
+    }
+    val textColor = if (onDarkBanner) {
+        colors.bannerInk.copy(alpha = 0.94f)
+    } else {
+        colors.ink
+    }
+
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(16.dp),
+        color = bgColor,
+        border = BorderStroke(1.dp, borderColor)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(iconBg),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.VolunteerActivism,
+                    contentDescription = null,
+                    tint = colors.khqr,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+            Text(
+                text = stringResource(id = R.string.charity_impact_banner_km),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontFamily = KantumruyProFamily,
+                    fontWeight = FontWeight.Medium,
+                    fontSize = 13.5.sp,
+                    lineHeight = 23.sp
+                ),
+                color = textColor,
+                modifier = Modifier.weight(1f)
+            )
+        }
     }
 }
 

@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Remove
+import androidx.compose.material.icons.rounded.VolunteerActivism
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -58,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.CatalogData
 import com.example.data.StoreStrings
@@ -69,6 +71,7 @@ import com.example.model.MoneyFormatter
 import com.example.model.Product
 import com.example.model.PromoCode
 import com.example.ui.theme.JetBrainsMonoFamily
+import com.example.ui.theme.KantumruyProFamily
 import com.example.ui.theme.LocalBenzyColors
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -569,6 +572,41 @@ fun CartSheet(
                                     .padding(horizontal = 8.dp, vertical = 6.dp)
                             )
                         }
+                    }
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = colors.khqr.copy(alpha = 0.06f),
+                    border = BorderStroke(1.dp, colors.khqr.copy(alpha = 0.22f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("cart_charity_badge")
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 9.dp),
+                        horizontalArrangement = Arrangement.spacedBy(9.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.VolunteerActivism,
+                            contentDescription = null,
+                            tint = colors.khqr,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = stringResource(id = R.string.charity_impact_badge_km),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = KantumruyProFamily,
+                                fontWeight = FontWeight.Medium,
+                                fontSize = 12.5.sp,
+                                lineHeight = 21.sp
+                            ),
+                            color = colors.ink,
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
 
