@@ -952,7 +952,7 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
               <div>
                 <p class="float-tag" data-i18n="featuredDrop">Featured Drop</p>
                 <p class="float-title" id="heroFloatTitle">Avenger Pullover Hoodie</p>
-                <p class="float-price" id="heroFloatPrice">$64.00 · 480 GSM</p>
+                <p class="float-price" id="heroFloatPrice">$20.00 · 480 GSM</p>
               </div>
               <span class="float-arrow">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
@@ -1091,7 +1091,7 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
               </div>
               <div class="mini-khqr-body">
                 <p class="mini-merchant">AVENGER <span class="brand-shop-red">SHOP</span></p>
-                <p class="mini-amount" id="promoKhqrAmt">$64.00</p>
+                <p class="mini-amount" id="promoKhqrAmt">$20.00</p>
                 <div class="mini-qr-art" id="promoQrWrap"></div>
                 <span class="mini-scan-tag"><i class="live-dot-red"></i> <span data-i18n="scanAnyBank">Scan with any bank app</span></span>
               </div>
@@ -1185,7 +1185,7 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
     </div>
 
     <div class="shipping-meter">
-      <div class="shipping-meter-text" id="shippingText">Add $75.00 more for free delivery</div>
+      <div class="shipping-meter-text" id="shippingText">Add $30.00 more for free delivery</div>
       <div class="shipping-track"><div class="shipping-fill" id="shippingFill"></div></div>
     </div>
 
@@ -1285,7 +1285,7 @@ html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
                   <div class="khqr-card-header"><span class="khqr-wordmark">KHQR</span></div>
                   <div class="khqr-card-meta">
                     <p class="khqr-merchant-name">AVENGER <span class="brand-shop-red">SHOP</span></p>
-                    <p class="khqr-amount-display" id="khqrAmountDisplay">$64.00</p>
+                    <p class="khqr-amount-display" id="khqrAmountDisplay">$20.00</p>
                   </div>
                   <div class="khqr-divider"></div>
                   <div class="khqr-qr-box">
@@ -1535,8 +1535,8 @@ window.generateQrMatrix = (function () {
   'use strict';
 
   const KHR_RATE = 4100;
-  const FREE_SHIP_THRESHOLD_USD = 75;
-  const SHIPPING_FEE_USD = 3;
+  const FREE_SHIP_THRESHOLD_USD = 30;
+  const SHIPPING_FEE_USD = 2;
   const CART_KEY = 'kroma_cart_v1';
   const LANG_KEY = 'kroma_lang_v1';
   const THEME_KEY = 'kroma_theme_v1';
@@ -1561,7 +1561,7 @@ window.generateQrMatrix = (function () {
       featuredDrop: 'Featured Drop',
       marqueeItems: [
         '480 GSM FRENCH TERRY', '290 GSM HEAVYWEIGHT TEES', 'BAKONG KHQR INSTANT PAY',
-        'VISA & MASTERCARD ACCEPTED', 'FREE DELIVERY OVER $75', 'PROMO: AVENGER10 FOR 10% OFF'
+        'VISA & MASTERCARD ACCEPTED', 'FREE DELIVERY OVER $30', 'PROMO: AVENGER10 FOR 10% OFF'
       ],
       collectionEyebrow: 'Collection · Season 04', collectionTitle: 'Hoodies & Shirts',
       filterAll: 'All', filterHoodies: 'Hoodies', filterShirts: 'Shirts',
@@ -1629,7 +1629,7 @@ window.generateQrMatrix = (function () {
       featuredDrop: 'ទំនិញពិសេស',
       marqueeItems: [
         'អាវរងាមួកក្រណាត់ 480 GSM', 'អាវយឺតសាច់ក្រាស់ 290 GSM', 'បង់ប្រាក់ភ្លាមៗតាម BAKONG KHQR',
-        'ទទួលកាត VISA និង MASTERCARD', 'ដឹកជញ្ជូនឥតគិតថ្លៃលើសពី $75', 'កូដបញ្ចុះតម្លៃ 10%: AVENGER10'
+        'ទទួលកាត VISA និង MASTERCARD', 'ដឹកជញ្ជូនឥតគិតថ្លៃលើសពី $30', 'កូដបញ្ចុះតម្លៃ 10%: AVENGER10'
       ],
       collectionEyebrow: 'សម្លៀកបំពាក់ · ស៊េរី 04', collectionTitle: 'អាវរងាមួក និងអាវយឺត',
       filterAll: 'ទាំងអស់', filterHoodies: 'អាវរងាមួក', filterShirts: 'អាវយឺត',
@@ -1688,15 +1688,15 @@ window.generateQrMatrix = (function () {
   };
 
   const PRODUCTS = [
-    { id:'avenger-pullover-hoodie', sku:'AVG-HD-001', name:'Avenger Pullover Hoodie', nameKm:'អាវរងាមួក AVENGER ពណ៌ខ្មៅ', category:'hoodies', priceUsd:64, compareAtUsd:78, badge:'Bestseller', badgeKm:'លក់ដាច់បំផុត', gsm:'480 GSM', fit:'Boxy Dropped Shoulder', fitKm:'រាងទូលាយស្មាទម្លាក់', image:'images/avenger-hoodie-black.jpg', description:'Heavyweight obsidian black pullover hoodie finished with crisp white Avenger chest crest, double-layer hood, matte tonal drawcords, and deep kangaroo pocket.', descriptionKm:'អាវរងាមួកពណ៌ខ្មៅក្រណាត់កប្បាសក្រាស់ 480 GSM មានស្លាកសញ្ញា AVENGER ពណ៌សលើទ្រូង មួកពីរជាន់ និងហោប៉ៅមុខធំរឹងមាំ។', details:['480 GSM combed cotton French terry','Crisp white Avenger chest emblem','Double-layer structured hood & matte drawcords','Heavy 2x2 ribbed cuffs and waist hem'], colors:[{name:'Obsidian Black',hex:'#141416'}], sizes:['S','M','L','XL'], rating:5.0, reviews:164 },
-    { id:'avenger-black-classic-tee', sku:'AVG-SH-001', name:'Avenger Classic Black Tee', nameKm:'អាវយឺតដៃខ្លី AVENGER ពណ៌ខ្មៅ', category:'shirts', priceUsd:29, compareAtUsd:35, badge:'Essential', badgeKm:'ម៉ូដសំខាន់', gsm:'280 GSM', fit:'Tailored Crewneck', fitKm:'រាងស្អាតសមល្មម', image:'images/avenger-tee-black.jpg', description:'Signature obsidian short-sleeve crewneck t-shirt crafted from dense 280gsm combed cotton with a sharp white Avenger emblem at the left chest.', descriptionKm:'អាវយឺតដៃខ្លីពណ៌ខ្មៅក្រណាត់កប្បាសក្រាស់ 280 GSM មានស្លាកសញ្ញា AVENGER ពណ៌សលើទ្រូងឆ្វេង ស្រួលពាក់រាល់ថ្ងៃ។', details:['280 GSM ring-spun combed cotton','Sharp white Avenger chest print','High-tension anti-curl ribbed collar','Pre-shrunk reactive black dye'], colors:[{name:'Obsidian Black',hex:'#141416'},{name:'Pure White',hex:'#F6F6F4'}], sizes:['S','M','L','XL'], rating:4.9, reviews:142 },
-    { id:'avenger-white-classic-tee', sku:'AVG-SH-002', name:'Avenger Classic White Tee', nameKm:'អាវយឺតដៃខ្លី AVENGER ពណ៌ស', category:'shirts', priceUsd:29, compareAtUsd:35, badge:'Essential', badgeKm:'ម៉ូដសំខាន់', gsm:'280 GSM', fit:'Tailored Crewneck', fitKm:'រាងស្អាតសមល្មម', image:'images/avenger-tee-white.jpg', description:'Opaque pure white 280gsm everyday crewneck tee accented with a bold jet-black Avenger emblem on the chest for clean monochrome styling.', descriptionKm:'អាវយឺតដៃខ្លីពណ៌សក្រណាត់ក្រាស់ 280 GSM មិនស្ដើង មានស្លាកសញ្ញា AVENGER ពណ៌ខ្មៅលើទ្រូង។', details:['280 GSM opaque dense-knit cotton','Crisp jet-black Avenger chest emblem','Zero show-through heavyweight weave','Soft breathable all-day drape'], colors:[{name:'Pure White',hex:'#F6F6F4'},{name:'Obsidian Black',hex:'#141416'}], sizes:['S','M','L','XL'], rating:5.0, reviews:128 },
-    { id:'avenger-oversized-black-tee', sku:'AVG-SH-003', name:'Avenger Oversized Boxy Tee', nameKm:'អាវយឺតរលុងធំ AVENGER ពណ៌ខ្មៅ', category:'shirts', priceUsd:34, badge:'Bestseller', badgeKm:'លក់ដាច់បំផុត', gsm:'310 GSM', fit:'Oversized Drop Shoulder', fitKm:'រាងធំស្មាទម្លាក់', image:'images/avenger-oversized-black.jpg', description:'Architectural 310gsm drop-shoulder oversized tee in jet black featuring wide half-length sleeves and our iconic white Avenger chest emblem.', descriptionKm:'អាវយឺតរាងធំស្មាទម្លាក់ពណ៌ខ្មៅ ក្រណាត់ក្រាស់ពិសេស 310 GSM រក្សារាងប្រអប់ស្អាត និងស្លាកសញ្ញា AVENGER ពណ៌ស។', details:['310 GSM ultra-heavyweight jersey','Dropped shoulder & wide boxy sleeves','Thick 2.8cm structured ribbed collar','Signature white Avenger left-chest emblem'], colors:[{name:'Jet Black',hex:'#121214'}], sizes:['S','M','L','XL'], rating:5.0, reviews:189 },
-    { id:'avenger-longsleeve-black-tee', sku:'AVG-SH-004', name:'Avenger Long-Sleeve Black Tee', nameKm:'អាវយឺតដៃវែង AVENGER ពណ៌ខ្មៅ', category:'shirts', priceUsd:38, badge:'New', badgeKm:'ថ្មី', gsm:'290 GSM', fit:'Relaxed Long-Sleeve', fitKm:'ដៃវែងរាងទូលាយ', image:'images/avenger-longsleeve-black.jpg', description:'Heavyweight carbon-black long-sleeve crewneck with structured ribbed wrist cuffs and crisp white Avenger chest crest—built for crisp evenings.', descriptionKm:'អាវយឺតដៃវែងពណ៌ខ្មៅក្រណាត់កប្បាសក្រាស់ 290 GSM កដៃយឺតរឹងមាំ មានស្លាកសញ្ញា AVENGER ពណ៌ស។', details:['290 GSM heavy combed cotton jersey','Snug 2x2 ribbed wrist cuffs','Clean white Avenger chest emblem','Enzyme washed for zero shrinkage'], colors:[{name:'Carbon Black',hex:'#171719'},{name:'Pure White',hex:'#F6F6F4'}], sizes:['S','M','L','XL'], rating:4.9, reviews:96 },
-    { id:'avenger-longsleeve-white-tee', sku:'AVG-SH-005', name:'Avenger Long-Sleeve White Tee', nameKm:'អាវយឺតដៃវែង AVENGER ពណ៌ស', category:'shirts', priceUsd:38, badge:'New', badgeKm:'ថ្មី', gsm:'290 GSM', fit:'Relaxed Long-Sleeve', fitKm:'ដៃវែងរាងទូលាយ', image:'images/avenger-longsleeve-white.jpg', description:'Crisp optic-white long-sleeve cotton tee finished with contrasting black Avenger chest insignia and structured ribbed cuffs.', descriptionKm:'អាវយឺតដៃវែងពណ៌សក្រណាត់ក្រាស់ 290 GSM មិនស្ដើង កដៃយឺតស្អាត និងមានស្លាកសញ្ញា AVENGER ពណ៌ខ្មៅ។', details:['290 GSM opaque combed cotton','High-contrast black Avenger emblem','Reinforced ribbed collar & cuffs','Clean single-needle straight hem'], colors:[{name:'Pure White',hex:'#F6F6F4'},{name:'Carbon Black',hex:'#171719'}], sizes:['S','M','L','XL'], rating:4.9, reviews:84 },
-    { id:'avenger-black-polo', sku:'AVG-SH-006', name:'Avenger Piqué Polo Shirt', nameKm:'អាវកបើក AVENGER ពណ៌ខ្មៅ', category:'shirts', priceUsd:42, badge:'Signature', badgeKm:'ម៉ូដពិសេស', gsm:'260 GSM', fit:'Tailored Polo Fit', fitKm:'រាងស្អាតទាន់សម័យ', image:'images/avenger-polo-black.jpg', description:'Refined matte-black cotton piqué polo featuring a two-button tonal placket, structured flat-knit collar, and crisp white Avenger crest.', descriptionKm:'អាវកបើកពណ៌ខ្មៅសាច់ក្រណាត់ Piqué 260 GSM កអាវរឹងមាំ ឡេវ 2 គ្រាប់ និងស្លាកសញ្ញា AVENGER ពណ៌សយ៉ាងប្រណិត។', details:['260 GSM breathable cotton piqué','Two-button matte tonal placket','Structured collar & ribbed sleeve bands','Crisp white Avenger left-chest emblem'], colors:[{name:'Matte Black',hex:'#161618'}], sizes:['S','M','L','XL'], rating:4.9, reviews:113 },
-    { id:'avenger-black-buttonup', sku:'AVG-SH-007', name:'Avenger Tailored Button-Up Black', nameKm:'អាវសាច់ក្រណាត់ដៃវែង AVENGER ពណ៌ខ្មៅ', category:'shirts', priceUsd:52, badge:'Atelier', badgeKm:'កាត់ដេរពិសេស', gsm:'195 GSM', fit:'Tailored Dress Fit', fitKm:'រាងសមល្មមប្រណិត', image:'images/avenger-buttonup-black.jpg', description:'Sharp onyx-black long-sleeve cotton Oxford button-up with tonal matte buttons, structured spread collar, and bold white Avenger emblem.', descriptionKm:'អាវដៃវែងឡេវសាច់ក្រណាត់ Oxford ពណ៌ខ្មៅ 195 GSM កាត់ដេរប្រណិត កអាវស្អាត ស័ក្ដិសមសម្រាប់ការងារ និងកម្មវិធីផ្លូវការ។', details:['195 GSM heavyweight cotton Oxford','Matte black tonal buttons & barrel cuffs','Structured spread collar','Crisp white Avenger chest emblem'], colors:[{name:'Onyx Black',hex:'#151517'},{name:'Pure White',hex:'#F6F6F4'}], sizes:['S','M','L','XL'], rating:5.0, reviews:91 },
-    { id:'avenger-white-buttonup', sku:'AVG-SH-008', name:'Avenger Tailored Button-Up White', nameKm:'អាវសាច់ក្រណាត់ដៃវែង AVENGER ពណ៌ស', category:'shirts', priceUsd:52, badge:'Limited', badgeKm:'មានកំណត់', gsm:'195 GSM', fit:'Tailored Dress Fit', fitKm:'រាងសមល្មមប្រណិត', image:'images/avenger-buttonup-white.jpg', description:'Crisp pure-white long-sleeve Oxford button-up tailored with pearlized buttons, structured cuffs, and contrasting black Avenger chest crest.', descriptionKm:'អាវដៃវែងឡេវសាច់ក្រណាត់ Oxford ពណ៌ស 195 GSM កអាវរឹងមាំ ឡេវសប្រណិត និងស្លាកសញ្ញា AVENGER ពណ៌ខ្មៅ។', details:['195 GSM crisp cotton Oxford weave','Pearlized buttons & tailored barrel cuffs','Curved hem works tucked or untucked','Bold black Avenger left-chest emblem'], colors:[{name:'Pure White',hex:'#FAFAFA'},{name:'Onyx Black',hex:'#151517'}], sizes:['S','M','L','XL'], rating:5.0, reviews:104 },
+    { id:'avenger-pullover-hoodie', sku:'AVG-HD-001', name:'Avenger Pullover Hoodie', nameKm:'អាវរងាមួក AVENGER ពណ៌ខ្មៅ', category:'hoodies', priceUsd:20, compareAtUsd:26, badge:'Bestseller', badgeKm:'លក់ដាច់បំផុត', gsm:'480 GSM', fit:'Boxy Dropped Shoulder', fitKm:'រាងទូលាយស្មាទម្លាក់', image:'images/avenger-hoodie-black.jpg', description:'Heavyweight obsidian black pullover hoodie finished with crisp white Avenger chest crest, double-layer hood, matte tonal drawcords, and deep kangaroo pocket.', descriptionKm:'អាវរងាមួកពណ៌ខ្មៅក្រណាត់កប្បាសក្រាស់ 480 GSM មានស្លាកសញ្ញា AVENGER ពណ៌សលើទ្រូង មួកពីរជាន់ និងហោប៉ៅមុខធំរឹងមាំ។', details:['480 GSM combed cotton French terry','Crisp white Avenger chest emblem','Double-layer structured hood & matte drawcords','Heavy 2x2 ribbed cuffs and waist hem'], colors:[{name:'Obsidian Black',hex:'#141416'}], sizes:['S','M','L','XL'], rating:5.0, reviews:164 },
+    { id:'avenger-black-classic-tee', sku:'AVG-SH-001', name:'Avenger Classic Black Tee', nameKm:'អាវយឺតដៃខ្លី AVENGER ពណ៌ខ្មៅ', category:'shirts', priceUsd:5, compareAtUsd:8, badge:'Essential', badgeKm:'ម៉ូដសំខាន់', gsm:'280 GSM', fit:'Tailored Crewneck', fitKm:'រាងស្អាតសមល្មម', image:'images/avenger-tee-black.jpg', description:'Signature obsidian short-sleeve crewneck t-shirt crafted from dense 280gsm combed cotton with a sharp white Avenger emblem at the left chest.', descriptionKm:'អាវយឺតដៃខ្លីពណ៌ខ្មៅក្រណាត់កប្បាសក្រាស់ 280 GSM មានស្លាកសញ្ញា AVENGER ពណ៌សលើទ្រូងឆ្វេង ស្រួលពាក់រាល់ថ្ងៃ។', details:['280 GSM ring-spun combed cotton','Sharp white Avenger chest print','High-tension anti-curl ribbed collar','Pre-shrunk reactive black dye'], colors:[{name:'Obsidian Black',hex:'#141416'},{name:'Pure White',hex:'#F6F6F4'}], sizes:['S','M','L','XL'], rating:4.9, reviews:142 },
+    { id:'avenger-white-classic-tee', sku:'AVG-SH-002', name:'Avenger Classic White Tee', nameKm:'អាវយឺតដៃខ្លី AVENGER ពណ៌ស', category:'shirts', priceUsd:5, compareAtUsd:8, badge:'Essential', badgeKm:'ម៉ូដសំខាន់', gsm:'280 GSM', fit:'Tailored Crewneck', fitKm:'រាងស្អាតសមល្មម', image:'images/avenger-tee-white.jpg', description:'Opaque pure white 280gsm everyday crewneck tee accented with a bold jet-black Avenger emblem on the chest for clean monochrome styling.', descriptionKm:'អាវយឺតដៃខ្លីពណ៌សក្រណាត់ក្រាស់ 280 GSM មិនស្ដើង មានស្លាកសញ្ញា AVENGER ពណ៌ខ្មៅលើទ្រូង។', details:['280 GSM opaque dense-knit cotton','Crisp jet-black Avenger chest emblem','Zero show-through heavyweight weave','Soft breathable all-day drape'], colors:[{name:'Pure White',hex:'#F6F6F4'},{name:'Obsidian Black',hex:'#141416'}], sizes:['S','M','L','XL'], rating:5.0, reviews:128 },
+    { id:'avenger-oversized-black-tee', sku:'AVG-SH-003', name:'Avenger Oversized Boxy Tee', nameKm:'អាវយឺតរលុងធំ AVENGER ពណ៌ខ្មៅ', category:'shirts', priceUsd:8, badge:'Bestseller', badgeKm:'លក់ដាច់បំផុត', gsm:'310 GSM', fit:'Oversized Drop Shoulder', fitKm:'រាងធំស្មាទម្លាក់', image:'images/avenger-oversized-black.jpg', description:'Architectural 310gsm drop-shoulder oversized tee in jet black featuring wide half-length sleeves and our iconic white Avenger chest emblem.', descriptionKm:'អាវយឺតរាងធំស្មាទម្លាក់ពណ៌ខ្មៅ ក្រណាត់ក្រាស់ពិសេស 310 GSM រក្សារាងប្រអប់ស្អាត និងស្លាកសញ្ញា AVENGER ពណ៌ស។', details:['310 GSM ultra-heavyweight jersey','Dropped shoulder & wide boxy sleeves','Thick 2.8cm structured ribbed collar','Signature white Avenger left-chest emblem'], colors:[{name:'Jet Black',hex:'#121214'}], sizes:['S','M','L','XL'], rating:5.0, reviews:189 },
+    { id:'avenger-longsleeve-black-tee', sku:'AVG-SH-004', name:'Avenger Long-Sleeve Black Tee', nameKm:'អាវយឺតដៃវែង AVENGER ពណ៌ខ្មៅ', category:'shirts', priceUsd:10, badge:'New', badgeKm:'ថ្មី', gsm:'290 GSM', fit:'Relaxed Long-Sleeve', fitKm:'ដៃវែងរាងទូលាយ', image:'images/avenger-longsleeve-black.jpg', description:'Heavyweight carbon-black long-sleeve crewneck with structured ribbed wrist cuffs and crisp white Avenger chest crest—built for crisp evenings.', descriptionKm:'អាវយឺតដៃវែងពណ៌ខ្មៅក្រណាត់កប្បាសក្រាស់ 290 GSM កដៃយឺតរឹងមាំ មានស្លាកសញ្ញា AVENGER ពណ៌ស។', details:['290 GSM heavy combed cotton jersey','Snug 2x2 ribbed wrist cuffs','Clean white Avenger chest emblem','Enzyme washed for zero shrinkage'], colors:[{name:'Carbon Black',hex:'#171719'},{name:'Pure White',hex:'#F6F6F4'}], sizes:['S','M','L','XL'], rating:4.9, reviews:96 },
+    { id:'avenger-longsleeve-white-tee', sku:'AVG-SH-005', name:'Avenger Long-Sleeve White Tee', nameKm:'អាវយឺតដៃវែង AVENGER ពណ៌ស', category:'shirts', priceUsd:10, badge:'New', badgeKm:'ថ្មី', gsm:'290 GSM', fit:'Relaxed Long-Sleeve', fitKm:'ដៃវែងរាងទូលាយ', image:'images/avenger-longsleeve-white.jpg', description:'Crisp optic-white long-sleeve cotton tee finished with contrasting black Avenger chest insignia and structured ribbed cuffs.', descriptionKm:'អាវយឺតដៃវែងពណ៌សក្រណាត់ក្រាស់ 290 GSM មិនស្ដើង កដៃយឺតស្អាត និងមានស្លាកសញ្ញា AVENGER ពណ៌ខ្មៅ។', details:['290 GSM opaque combed cotton','High-contrast black Avenger emblem','Reinforced ribbed collar & cuffs','Clean single-needle straight hem'], colors:[{name:'Pure White',hex:'#F6F6F4'},{name:'Carbon Black',hex:'#171719'}], sizes:['S','M','L','XL'], rating:4.9, reviews:84 },
+    { id:'avenger-black-polo', sku:'AVG-SH-006', name:'Avenger Piqué Polo Shirt', nameKm:'អាវកបើក AVENGER ពណ៌ខ្មៅ', category:'shirts', priceUsd:12, badge:'Signature', badgeKm:'ម៉ូដពិសេស', gsm:'260 GSM', fit:'Tailored Polo Fit', fitKm:'រាងស្អាតទាន់សម័យ', image:'images/avenger-polo-black.jpg', description:'Refined matte-black cotton piqué polo featuring a two-button tonal placket, structured flat-knit collar, and crisp white Avenger crest.', descriptionKm:'អាវកបើកពណ៌ខ្មៅសាច់ក្រណាត់ Piqué 260 GSM កអាវរឹងមាំ ឡេវ 2 គ្រាប់ និងស្លាកសញ្ញា AVENGER ពណ៌សយ៉ាងប្រណិត។', details:['260 GSM breathable cotton piqué','Two-button matte tonal placket','Structured collar & ribbed sleeve bands','Crisp white Avenger left-chest emblem'], colors:[{name:'Matte Black',hex:'#161618'}], sizes:['S','M','L','XL'], rating:4.9, reviews:113 },
+    { id:'avenger-black-buttonup', sku:'AVG-SH-007', name:'Avenger Tailored Button-Up Black', nameKm:'អាវសាច់ក្រណាត់ដៃវែង AVENGER ពណ៌ខ្មៅ', category:'shirts', priceUsd:15, badge:'Atelier', badgeKm:'កាត់ដេរពិសេស', gsm:'195 GSM', fit:'Tailored Dress Fit', fitKm:'រាងសមល្មមប្រណិត', image:'images/avenger-buttonup-black.jpg', description:'Sharp onyx-black long-sleeve cotton Oxford button-up with tonal matte buttons, structured spread collar, and bold white Avenger emblem.', descriptionKm:'អាវដៃវែងឡេវសាច់ក្រណាត់ Oxford ពណ៌ខ្មៅ 195 GSM កាត់ដេរប្រណិត កអាវស្អាត ស័ក្ដិសមសម្រាប់ការងារ និងកម្មវិធីផ្លូវការ។', details:['195 GSM heavyweight cotton Oxford','Matte black tonal buttons & barrel cuffs','Structured spread collar','Crisp white Avenger chest emblem'], colors:[{name:'Onyx Black',hex:'#151517'},{name:'Pure White',hex:'#F6F6F4'}], sizes:['S','M','L','XL'], rating:5.0, reviews:91 },
+    { id:'avenger-white-buttonup', sku:'AVG-SH-008', name:'Avenger Tailored Button-Up White', nameKm:'អាវសាច់ក្រណាត់ដៃវែង AVENGER ពណ៌ស', category:'shirts', priceUsd:15, badge:'Limited', badgeKm:'មានកំណត់', gsm:'195 GSM', fit:'Tailored Dress Fit', fitKm:'រាងសមល្មមប្រណិត', image:'images/avenger-buttonup-white.jpg', description:'Crisp pure-white long-sleeve Oxford button-up tailored with pearlized buttons, structured cuffs, and contrasting black Avenger chest crest.', descriptionKm:'អាវដៃវែងឡេវសាច់ក្រណាត់ Oxford ពណ៌ស 195 GSM កអាវរឹងមាំ ឡេវសប្រណិត និងស្លាកសញ្ញា AVENGER ពណ៌ខ្មៅ។', details:['195 GSM crisp cotton Oxford weave','Pearlized buttons & tailored barrel cuffs','Curved hem works tucked or untucked','Bold black Avenger left-chest emblem'], colors:[{name:'Pure White',hex:'#FAFAFA'},{name:'Onyx Black',hex:'#151517'}], sizes:['S','M','L','XL'], rating:5.0, reviews:104 },
   ];
 
   const $ = (sel) => document.querySelector(sel);
@@ -1728,7 +1728,12 @@ window.generateQrMatrix = (function () {
     try {
       const parsed = JSON.parse(readStorage(CART_KEY, '[]'));
       if (!Array.isArray(parsed)) return [];
-      return parsed.filter((item) => PRODUCTS.some((p) => p.id === item.id));
+      return parsed
+        .map((item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.id);
+          return p ? { ...item, priceUsd: p.priceUsd, image: p.image } : null;
+        })
+        .filter(Boolean);
     } catch { return []; }
   }
   function saveCart() { writeStorage(CART_KEY, JSON.stringify(state.cart)); }
@@ -1833,7 +1838,7 @@ window.generateQrMatrix = (function () {
     $('#shipCurr').value = state.currency;
     $('#heroFloatPrice').textContent = `${formatMoney(PRODUCTS[0].priceUsd)} · 480 GSM`;
     $('#promoKhqrAmt').textContent = formatMoney(PRODUCTS[0].priceUsd);
-    renderQrCanvas($('#promoQrWrap'), buildKhqrPayload(64, state.currency, 'AVENGER-PREVIEW'), 120);
+    renderQrCanvas($('#promoQrWrap'), buildKhqrPayload(PRODUCTS[0].priceUsd, state.currency, 'AVENGER-PREVIEW'), 120);
   }
 
   function syncFilterPill() {
@@ -2299,7 +2304,7 @@ window.generateQrMatrix = (function () {
     bindEvents();
     bindCardInputs();
     applyLanguage();
-    renderQrCanvas($('#promoQrWrap'), buildKhqrPayload(64, state.currency, 'AVENGER-PREVIEW'), 120);
+    renderQrCanvas($('#promoQrWrap'), buildKhqrPayload(PRODUCTS[0].priceUsd, state.currency, 'AVENGER-PREVIEW'), 120);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
